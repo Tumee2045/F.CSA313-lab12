@@ -164,4 +164,16 @@ class GumballMachineTest {
         assertEquals(State.IDLE, m.getState());
         assertEquals(3, m.getGumballs());
     }
+
+    // ---- Хэсэг D1 — регресс: checker-ийн хамгийн богино сөрөг жишээ ----
+    // start=1, [insertCoin, turnCrank] -> SOLD_OUT болсон ч hasCoin=true үлдсэн (I3 зөрчил).
+
+    @Test
+    void d1_regression_lastGumballSold_coinMustBeConsumed() {
+        GumballMachine m = new GumballMachine(1);
+        m.insertCoin();
+        m.turnCrank();
+        assertEquals(State.SOLD_OUT, m.getState());
+        assertFalse(m.hasCoin(), "I3 violated: coin kept in SOLD_OUT (hasCoin <=> READY)");
+    }
 }
